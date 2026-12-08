@@ -1,0 +1,20 @@
+   36  mkdir -p linux-basics shell-scripting permissions-users process-networking logs-practice
+   37  cat << 'EOF' > linux-basics/day1-commands.md
+# Day 1: File & Directory Navigation
+- `pwd` : current directory path
+- `ls -la` : hidden files आणि permissions पाहण्यासाठी
+- `mkdir -p a/b/c` : nested directories तयार करण्यासाठी
+- `find . -name "*.log"` : specific files शोधण्यासाठी
+EOF
+
+   38  cat << 'EOF' > shell-scripting/system-info.sh
+#!/usr/bin/env bash
+echo "User: $(whoami)"
+echo "Date: $(date)"
+echo "Disk Usage:"
+df -h /
+EOF
+
+   39  chmod +x shell-scripting/system-info.sh
+   40  ./shell-scripting/system-info.sh
+   41  history | tail -n 20 > linux-basics/session-history.txt
